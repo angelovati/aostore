@@ -1,0 +1,78 @@
+B
+Liquidacion de Servicios Publicos | 18
+Remite sucursal:
+LIQUIDACION NRO
+JUNiN | FRANQUEO A PAGAR
+0100-70644149 | BELGRANO, GRAL. MANUEL 127 | TRANSLYF SA
+R.N.P.S.P. Nro. 180
+Ref. de Pago: | 0001-32329986
+APELLIDO NOMBRE
+Nombre y apellido del titular
+EMPRESA DISTRIBUIDORA DE ENERGÍA NORTE S.A.
+Savio 703 (2900) San Nicolás
+C.U.I.T.: 30-69383434-8 | I.V.A. Responsable Inscripto | CALLE POSTAL 100 | 6000 | JUNiN
+CENTRO DE ATENCION TELEFONICA | Domicilio postal
+Reclamos Técnicos y Emergencias: | Trámites y Consultas Comerciales:
+0-800-999-3336 | 0-810-999-3336 | CALLE FALSA 123 | E/CALLE A Y CALLE B------------- JUNiN
+Domicilio del suministro
+NIS
+NIR | 0-1500000 | - | 03 | - | 17/06/2026
+Cond. Fiscal IVA: | Consumidor final | Cond. Ing Br.: | Contr. Exento
+Indique el | número resaltado | del renglón superior al momento
+de efectual un reclamo ante nuestras oficinas comerciales | CUIT: | 0 | Actividad: | Fecha de emisión: | 14/07/2026
+Periodo de Facturación | 202607
+Cuadro comparativo de consumos:
+750
+600
+Esta liquidación vence el | 29/07/2026 | $ | 88.686,01
+450
+kWh300 | 2do. vencimiento | 03/08/2026 | $ | 89.049,54
+150 | I.V.A. recargo: | $ | 63,09
+0 | Su próxima liquidación vence el día: | 27/08/2026
+2026-04
+Periodos de Lectura | Código de
+Débito automático: | 150000001
+Pago
+Red Link - Banelco: | 150000001
+Electrónico
+Fecha lect. actual:17/06/2026 | Fecha lect. anterior:21/05/2026Días: | 27
+Tipo de tarifa o categoría: | T1RM- Residencial N3 (SEF)
+SU CONSUMO | SU CUENTA
+Información del medidor y unidades consumidas:
+Detalle de Liquidación | Importe:
+Nro.Medidor: | Concepto: | Lect. Ant.: | Lect. actual: | Lect. por: | Consumo
+Cargo Fijo | 10.009,06
+500000001 | EA | 21220 | 21480 | 1.000 | 260 | R | Cargo Fijo 16 dIas a 10146.12000
+Cargo Fijo 11 dIas a 9809.70000
+EnergIa Activa | 59.680,10
+EnergIa Activa | 154 kWh *230.62450$/kWh
+EnergIa Activa | 106 kWh *227.96160$/kWh
+EnergIa Activa (CS) | 154 kWh *146.72750$/kWh
+EnergIa Activa (CS) | 106 kWh *145.82470$/kWh
+SUBSIDIO ESTADO NACIONAL EA | -21.626,64
+CTT - Cargo Transicion Tarifaria | 1.694,30
+Ajuste de Interes por mora | 567,00
+SUBTOTAL ENERGIA Y CONCEPTOS GRAVADOS | 50.323,82
+IVA Consumidor Final 21.000% | 10.568,00
+Mensaje al consumidor:
+Ley Pcial. 11969 art. 72 bis 0.001% | 0,50
+Su gasto de energía diaria es de $ | 2.210,37 | Ley Pcial. 11969 art. 72 ter 6.000% | 2.985,41
+Tasa de Alumbrado Publico 25.000% | 12.439,21
+A la fecha de emision de la presente liquidacion, este suministro no
+Ley Pcial. 7290 4.000% | 1.990,27
+registra liquidaciones emitidas pendientes de pago por consumo de ener
+Ley Pcial. 11769 RES. 665/ 5.500% | 2.736,63
+Tasa Seguridad | 7.260,00
+El monto de IVA discriminado no puede computarse como credito Fiscal. | SUBTOTAL IMPUESTOS | 37.980,02
+Dif. de Reconst. de Fact. | 382,17
+SUBTOTAL CARGOS VARIOS EXENTOS | 382,17
+Sr/a Usuario/a:Si Ud.esta o considera estar alcanzado por el regimen aplicable
+a los usuarios electrodependientes (Res. OCEBA N 96/18), debera inscribirse en
+el Registro de Electrodepend. por Razones de Salud(RECS),a traves de la web del
+Minist.de Salud de la Nacion: www.argentina.gob.ar/salud/tramitesyservicios
+C.E.S.P.N. N° | 30000000000000 | Fecha de Vto.: | 14/07/2026 | Total a pagar: | $ | 88.686,01
+Página nº | 1 de 1
+Vencimientos: | Recargo | Importe: | LIQUIDACION NRO
+1º | 29/07/2026 | $ | 88.686,01 | 0100-70644149
+2º | 03/08/2026 | 363,53 | $ | 89.049,54 | Ref. de Pago: | 0001-32329986
+3069383434810001000000002026000000000000000000000000000

@@ -1,0 +1,40 @@
+manifestVersion: 1
+id: aostore-luzedensa
+category: finance
+name: Luz EDENSA
+version: "0.1.0"
+tagline: Tus facturas de luz de EDENSA, con consumo en kWh y precio del kWh
+icon: https://raw.githubusercontent.com/angelovati/aostore/HEAD/src/luzedensa/public/icon.svg
+description: >-
+  Luz EDENSA entra todos los días a la Oficina Virtual de EDENSA, detecta las
+  facturas de electricidad nuevas, descarga el PDF de cada una y lee de ahí el
+  consumo en kWh, el precio del kWh (con y sin el subsidio del Estado Nacional),
+  las lecturas del medidor, el cargo fijo, los impuestos y los intereses por mora.
+
+
+  En un panel muestra la factura pendiente de pago con su vencimiento, gráficos
+  de consumo por mes, de la evolución del precio del kWh y del importe de cada
+  factura, la composición de la última y el detalle de cada una con su PDF. Los
+  datos usan los mismos nombres que Gas Junín, para comparar las dos energías.
+
+
+  Podés marcar una factura como pagada apenas la pagás: queda como pago
+  provisorio y se confirma sola cuando la Oficina Virtual la muestra cobrada.
+
+
+  Configuración: completá las variables USR (e-mail de la Oficina Virtual de
+  EDENSA) y PWD (contraseña) de la app. Opcionales: DESDE (fecha desde la que se
+  siguen las facturas, AAAA-MM-DD) y HORA_REVISION (hora de la revisión diaria).
+releaseNotes: ""
+developer: angelovati
+website: https://github.com/angelovati/aostore
+dependencies: []
+repo: https://github.com/angelovati/aostore/tree/HEAD/src/luzedensa
+support: https://github.com/angelovati/aostore/issues
+port: 3745
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: angelovati
+submission: https://github.com/angelovati/aostore
