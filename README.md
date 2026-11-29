@@ -13,6 +13,7 @@ Community app store for [umbrelOS](https://umbrel.com).
 | App | Description |
 |---|---|
 | [F1 Replay Timing](aostore-f1replaytiming) | Watch Formula 1 sessions with real timing data, live or as replays |
+| [Gas Junín](aostore-gasjunin) | Daily check of your Grupo Servicios Junín gas bills, with consumption, price per m³ and pending payments |
 | [FamilySync](aostore-familysync) | Family calendar for medical appointments, payments, vaccines and car maintenance |
 | [Compras del Hogar](aostore-compras) | Compares supermarket prices and stock in Argentina and tells you where to buy each product |
 | [microsocks](aostore-microsocks) | Lightweight SOCKS5 proxy on port 1080 for the devices on your local network |
@@ -35,8 +36,8 @@ Pin images by version and digest, and pick a `port` that no other umbrelOS app u
 ## App source code
 
 Apps built in this repo keep their source under `src/<app>`. The
-`Compras image`, `FamilySync image`, `microsocks image` and `WaBridge image` workflows test
-`src/compras`, `src/familysync`, `src/microsocks` and `src/wabridge` and publish `ghcr.io/angelovati/aostore-<app>` for amd64 and
+`Compras image`, `FamilySync image`, `Gas Junin image`, `microsocks image` and `WaBridge image` workflows test
+`src/compras`, `src/familysync`, `src/gasjunin`, `src/microsocks` and `src/wabridge` and publish `ghcr.io/angelovati/aostore-<app>` for amd64 and
 arm64 on every push to the default branch.
 After the first publish, make the package public in GitHub and pin its digest in
 `aostore-<app>/docker-compose.yml`.

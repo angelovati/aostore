@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gas Junín</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icon.svg" alt="" width="32" height="32">
+      <div>
+        <h1>Gas Junín</h1>
+        <p class="muted" id="sub">Facturas de Grupo Servicios Junín</p>
+      </div>
+    </div>
+    <div class="sync">
+      <span class="muted" id="sync-text">Cargando…</span>
+      <button id="btn-revisar" class="btn">Revisar ahora</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="avisos"></div>
+
+    <section id="pendiente" class="pendiente" hidden></section>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="grid2">
+      <article class="card">
+        <h2>Consumo por bimestre</h2>
+        <p class="muted small">m³ a 9300 kcal/m³ según la lectura del medidor</p>
+        <div class="chart"><canvas id="ch-consumo" role="img" aria-label="Consumo de gas por bimestre"></canvas></div>
+      </article>
+      <article class="card">
+        <h2>Precio del m³</h2>
+        <p class="muted small">Precio ponderado por bimestre, en $ por m³</p>
+        <div class="chart"><canvas id="ch-precio" role="img" aria-label="Precio del metro cúbico por bimestre"></canvas></div>
+      </article>
+    </section>
+
+    <section class="grid2">
+      <article class="card">
+        <h2>Importe por factura</h2>
+        <p class="muted small">Cada bimestre se cobra en dos cuotas mensuales</p>
+        <div class="chart"><canvas id="ch-importe" role="img" aria-label="Importe de cada factura"></canvas></div>
+      </article>
+      <article class="card">
+        <h2>Composición de la última factura</h2>
+        <p class="muted small" id="comp-sub"></p>
+        <div id="composicion"></div>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Facturas</h2>
+      <div class="table-wrap">
+        <table id="tabla">
+          <thead>
+            <tr>
+              <th>Emisión</th><th>Comprobante</th><th>Período</th><th>Vencimiento</th>
+              <th class="num">Importe</th><th class="num">m³ cuota</th><th class="num">$/m³</th>
+              <th>Lectura</th><th>Estado</th><th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="detalle" hidden></section>
+
+    <section class="card backup">
+      <div>
+        <h2>Backup de los datos</h2>
+        <p class="muted small" id="backup-texto">Un .zip con las facturas, los datos leídos de cada PDF, los pagos que marcaste a mano y los PDF.</p>
+      </div>
+      <div class="acciones">
+        <a class="btn" href="api/backup" download id="btn-backup">Descargar backup</a>
+        <button class="btn ghost" id="btn-restaurar">Restaurar…</button>
+        <input type="file" id="file-restaurar" accept=".zip,application/zip" hidden>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dlg-pago">
+    <form method="dialog">
+      <h2>Marcar como pagada</h2>
+      <p class="muted" id="dlg-texto"></p>
+      <label>Fecha de pago <input type="date" id="dlg-fecha" required></label>
+      <p class="small muted">Queda como pago provisorio hasta que la Oficina Virtual lo muestre imputado.</p>
+      <div class="acciones">
+        <button value="cancel" class="btn ghost">Cancelar</button>
+        <button value="ok" class="btn primary" id="dlg-ok">Marcar pagada</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="vendor/chart.umd.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

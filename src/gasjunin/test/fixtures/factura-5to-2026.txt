@@ -1,0 +1,196 @@
+Consumos
+0
+100
+200
+300
+400
+500
+600
+700
+800
+900
+1000
+1100
+1200
+1300
+1400
+1500
+1600
+Mts3
+Periodos05/25 06/25 01/26 02/26 03/26 04/26 05/26
+DESCUENTO POR ZONA FRIA
+LEY Nº 27637
+Total a pagar Vto.: 3/12/2026
+En tu factura recibiste un descuento del 50% por ley Nº 27.637
+Zona Fría
+El impacto pleno de beneficio dependerá del cierre de su ciclo de lectura
+de
+208.575,48
+TITULAR DE PRUEBA
+0
+TITULAR DE PRUEBA
+00000000 Horario de atención: Lunes a Viernes de 8 a 15 hs.
+Domicilio Postal:
+Residencial
+EMERGENCIAS Y FALTA DE SUMINISTRO 0800-333-9393
+Grupo Servicios Junín S.A.
+Categoria:
+CIS:Domicilio Prest. del Serv:
+Usuario Nro.:
+5to./2026Periodo:
+Cargo fijo 30.995,46
+Importe consumo m3 593.45 x 363.880000 215.942,77
+Subsidio Zona Fria (Ley 27637) -123.469,11
+----------
+Valor Gas 123.469,12
+Ingresos Brutos(Transporte) (1) 910,94
+Ingresos Brutos(Transporte) Sub. ZF Ley 27637 -455,47
+Ingresos Brutos(Transporte) Gas Ret. (1) 124,10
+Ingresos Brutos(Distribución) (1) 4.386,92
+Ley 25413 Tte. Subdist. 591,49
+Intereses por mora factura Nro.: 0001-05527971 52,76
+Iva Alicuota21% C.F.N.Grav. 129027.10(*) 27.095,69
+IVA Intereses por mora 21.00% (*) 11,08
+Fdo.Fiduciario Art.75 Ley 25565 Mod. Ley 27637 10.187,04
+----------
+Total Conceptos Vinculados al Servicio(9) 166.373,67
+Manda Judicial Impuesto Prov. LEY N.8474(4%) 5.161,08
+Manda Judicial Tasa Municipal 37.040,73
+----------
+Total Concepto no Vinculados al Servicio 42.201,81
+Consumidor Final
+000000-00
+Residencial
+XIV
+Res.ENARGAS
+R_4
+3810.00 Promedio:
+Referencia
+TITULAR DE PRUEBA
+m3 :
+Turno.
+Bimestral
+Cond. IVA: A
+CALLE FALSA Nro. 123
+Titular del Inmueble:
+2
+2
+Cta./Partida: de2
+Nomenclatura Catastral: L
+CALLE FALSA Nro. 123 IVA Responsable Inscripto.
+B0024-03564919
+Fecha Estado Fecha Estado
+Lectura Actual
+L.S.P. Por consumo de Gas Natural N° :
+1234567 15/08/2026
+2026/05-4
+18/11/2026
+Ruta:
+FT
+Propietario del Inmueble:
+74
+Si
+N° Int.:
+635.00
+CUIT/DOC:
+66
+Categoria Tarifaria
+CUIT:
+F.CorreccionLectura Anterior
+N°.medidor
+B
+JUNIN BUENOS AIRES
+CUIT: 30-66554905-0
+00000000
+F. Vigencia
+19754 LR14/10/202618671
+1111.59
+1.014850
+1186.89
+1.011380
+Pagá con Billetera Virtual
+Kcal/m3Poder calorifico del gas suministrado:
+Consumo a 9300 Kcal/m3:
+1,083Vol.registrado en m3:
+593.45
+FP
+Perí
+Consumo total en m3:Metros asignados en liquidacion:
+C. Fijo Mensual Cargo por m3
+14/10/202615/08/2026
+$
+*0001-05606379*<codigo de barras>
+<codigo de barras>
+<codigo de barras>
+9930
+Pago conceptos vinculados al servicio.
+Vencimiento:
+C.E.S.P N°: 000000000000000 Vencimiento: 21/11/2026
+30543/2026
+30995.46
+30983.02
+Su cuenta no registra deuda pendiente.
+2025/05 R 289.24
+2025/06 R 49.84
+2026/01 R 36.97
+2026/02 R 60.78
+2026/03 R 834.92
+2026/04 R 1640.60
+2026/05 R 1186.89
+Cód. Cliente / Pago Electrónico: 00000000
+Periodo Mts3
+Anexo
+L E: Lectura estimada - LR: Lectura real - LA: Lectura Ajustada
+LIQUIDACION EMITIDA CON EL BENEFICIO DE LA TARIFA SOCIAL
+(*) Descuento según resolución ENARGAS N° 132/17
+Precio del Gas contenido en la tarifa: $ 0.0000
+Bloque Base (Resolución MINEM N° 474-E/17): 0.00 m3
+Fecha Emisión:
+<codigo de barras>
+3/12/2026
+Por Res. N°3571 Grupo Servicios Junín S.A. deberá informar a la A.F.I.P
+los datos contenidos en esta Liquidación de Servicios Publicos.
+(*) El monto de IVA NO puede computarse como Credito Fiscal.
+(1) El monto facturado no constituye Percepción y no podrá comp. como pago a cta.
+(2) Percepcion IB. computable como pago a cuenta
+(8) Usuario incorporado al Régimen de Clubes de Barrio y de Pueblo - Ley 27.098
+(9) La facultad de corte por falta de pago, sólo podrá ser ejercida cuando el
+incumplimiento involucre los conceptos vinculados a la prestación del servicio
+Cargos por reconexión $ 32523.00 Vigencia: 1/11/2026
+Aviso de deuda común bajo firma $ 4491.00 Vigencia: 1/11/2026
+A los importes mencionados se le adicionarán los conceptos de I.B e I.V.A
+El Cargo Fijo Residencial desde 03/04/2024 es mensual y se expone de tal forma.
+Tasa Promedio Mensual Vig. a la fecha de Emisión, Res: 1.910000, SGP: 3.410000
+Visite Nuestra página WEB:www.grupojunin.com.ar
+Orientación al consumidor Provincia de Buenos Aires 0800-222-9042
+- Fecha estimada proximos vencimientos: 4/01/2027 208.575,48Total a pagar:
+Inicio de actividades: 01/01/94
+Cargo m3 de consumo mes
+Coronel Suárez 27 -Junín- B6000BNA
+FC0001-05606379
+0001-05606379
+5to./2026
+de
+80100000000
+Ingresos Brutos: 30-66554905-0
+Te 444-0093/4630093
+Liquidación
+Usuario / Titular del Servicio:
+Factura 0001-05606379
+000000-00 Titular del servicio:
+Periodo:Nro. de
+16
+1/09/2026
+1/08/2026372/2026
+363.880000
+0/ /
+60
+353.260000
+357.140000
+727/2026 1/10/2026 14 31781.29 390.460000
+30331.17
+Pre. pond.
+$
+Liquidación 2
+Nro. Usuario::
+Liquidacion de Servicios Publicos
