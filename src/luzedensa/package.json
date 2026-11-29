@@ -1,0 +1,19 @@
+{
+  "name": "aostore-luzedensa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Panel de facturas de luz de EDENSA: descarga diaria, consumo en kWh, precio por kWh y pagos pendientes",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "chart.js": "^4.4.7",
+    "pdfjs-dist": "^4.10.38"
+  }
+}
