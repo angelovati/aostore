@@ -10,4 +10,7 @@ COPY lib ./lib
 COPY public ./public
 USER node
 EXPOSE 3000
-CMD ["node", "server.js"]
+# Start node directly, not through the base image's shell entrypoint: a shell
+# replaces PWD (the password variable) with the current directory.
+ENTRYPOINT ["node", "server.js"]
+CMD []

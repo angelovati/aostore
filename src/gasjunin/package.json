@@ -1,6 +1,6 @@
 {
   "name": "aostore-gasjunin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Panel de facturas de gas de Grupo Servicios Junín: descarga diaria, consumo, precio por m³ y pagos pendientes",
   "main": "server.js",
