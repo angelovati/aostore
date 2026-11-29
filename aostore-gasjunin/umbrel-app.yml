@@ -1,0 +1,41 @@
+manifestVersion: 1
+id: aostore-gasjunin
+category: finance
+name: Gas Junín
+version: "0.1.0"
+tagline: Tus facturas de gas de Grupo Servicios Junín, con consumo y precio del m³
+icon: https://raw.githubusercontent.com/angelovati/aostore/HEAD/src/gasjunin/public/icon.svg
+description: >-
+  Gas Junín entra todos los días a la Oficina Virtual de Grupo Servicios Junín,
+  detecta las facturas de gas nuevas, descarga el PDF de cada una y lee de ahí
+  el consumo en m³, el precio del m³, las lecturas del medidor, el cargo fijo y
+  el subsidio por zona fría.
+
+
+  En un panel muestra la factura pendiente de pago con su vencimiento, gráficos
+  de consumo por bimestre, de la evolución del precio del m³ y del importe de
+  cada factura, y el detalle de cada una con su PDF.
+
+
+  Podés marcar una factura como pagada apenas la pagás: queda como pago
+  provisorio y se confirma sola cuando la Oficina Virtual la muestra imputada.
+  Si pasan días y el pago no aparece, el panel te avisa.
+
+
+  Configuración: completá las variables USR (e-mail de la Oficina Virtual) y
+  PWD (contraseña) de la app. Opcionales: DESDE (fecha desde la que se siguen
+  las facturas, AAAA-MM-DD) y HORA_REVISION (hora de la revisión diaria).
+releaseNotes: >-
+  Primera versión.
+developer: angelovati
+website: https://github.com/angelovati/aostore
+dependencies: []
+repo: https://github.com/angelovati/aostore/tree/HEAD/src/gasjunin
+support: https://github.com/angelovati/aostore/issues
+port: 3744
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: angelovati
+submission: https://github.com/angelovati/aostore

@@ -1,0 +1,25 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: aostore-gasjunin_web_1
+      APP_PORT: 3000
+
+  web:
+    image: ghcr.io/angelovati/aostore-gasjunin:0.1.0
+    restart: on-failure
+    user: "1000:1000"
+    environment:
+      PORT: 3000
+      DATA_DIR: /data
+      TZ: America/Argentina/Buenos_Aires
+      # Credentials of the Oficina Virtual (oficinavirtual.grupojunin.com.ar)
+      USR: ""
+      PWD: ""
+      # Optional: only bills issued from this date on (AAAA-MM-DD)
+      DESDE: "2026-06-01"
+      # Optional: local hour of the daily check (0-23)
+      HORA_REVISION: "8"
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
