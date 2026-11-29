@@ -2,7 +2,7 @@ manifestVersion: 1
 id: aostore-gasjunin
 category: finance
 name: Gas Junín
-version: "0.1.0"
+version: "0.1.1"
 tagline: Tus facturas de gas de Grupo Servicios Junín, con consumo y precio del m³
 icon: https://raw.githubusercontent.com/angelovati/aostore/HEAD/src/gasjunin/public/icon.svg
 description: >-
@@ -26,7 +26,8 @@ description: >-
   PWD (contraseña) de la app. Opcionales: DESDE (fecha desde la que se siguen
   las facturas, AAAA-MM-DD) y HORA_REVISION (hora de la revisión diaria).
 releaseNotes: >-
-  Primera versión.
+  Corrige que la contraseña configurada en PWD no llegara a la app y se
+  mostrara "Faltan las credenciales".
 developer: angelovati
 website: https://github.com/angelovati/aostore
 dependencies: []

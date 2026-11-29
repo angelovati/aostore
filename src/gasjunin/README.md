@@ -25,9 +25,10 @@ provisorio y se confirma sola cuando la Oficina Virtual la muestra abonada.
 | `DIAS_AVISO_PAGO` | Días tras los que se avisa que un pago marcado a mano no aparece imputado. Por defecto `5` |
 | `TZ` | Zona horaria. Por defecto `America/Argentina/Buenos_Aires` |
 
-`PWD` es también la variable con la que los shells guardan el directorio actual. La imagen
-arranca `node` sin shell, así que el valor que configures llega intacto; si la variable
-contiene el directorio de trabajo en vez de una contraseña, la app la ignora y avisa que
+`PWD` es también la variable con la que los shells guardan el directorio actual, y un shell
+la reemplaza por esa carpeta al arrancar. Por eso la imagen ejecuta `node` directamente
+(`ENTRYPOINT`), sin pasar por el script de arranque de la imagen base. Si aun así la variable
+llega con el directorio de trabajo en vez de una contraseña, la app la ignora y avisa que
 faltan credenciales.
 
 Si la revisión falla (sitio caído, credenciales incorrectas) se reintenta cada hora y el
