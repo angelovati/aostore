@@ -1,0 +1,39 @@
+manifestVersion: 1
+id: aostore-gasvsluz
+category: finance
+name: Gas vs Luz
+version: "0.1.0"
+tagline: ¿Lo que no gastás en calefacción lo gastás en aire acondicionado?
+icon: https://raw.githubusercontent.com/angelovati/aostore/HEAD/src/gasvsluz/public/icon.svg
+description: >-
+  Gas vs Luz toma las facturas de Gas Junín y de Luz EDENSA y compara mes a mes
+  el consumo y el gasto de las dos energías del hogar, para ver si lo que no se
+  gasta en gas para calefaccionar en verano se paga de luz para refrigerar, y al
+  revés en invierno.
+
+
+  Cada lectura de medidor se reparte en los meses que cubre, y el gas se pasa a
+  kWh equivalentes para sumarlo con la luz. Hay gráficos en unidades (m³, kWh y
+  kWh totales del hogar) y en plata: gasto por mes, reparto entre gas y luz, lo
+  que cada energía suma por encima de su mes más barato y el precio de cada kWh.
+  La plata se puede ver como total facturado, solo energía o a precios de hoy
+  (sin el efecto de los aumentos de tarifa).
+
+
+  No necesita configuración: lee los datos de las apps Gas Junín y Luz EDENSA
+  instaladas en el mismo Umbrel.
+releaseNotes: ""
+developer: angelovati
+website: https://github.com/angelovati/aostore
+dependencies:
+  - aostore-gasjunin
+  - aostore-luzedensa
+repo: https://github.com/angelovati/aostore/tree/HEAD/src/gasvsluz
+support: https://github.com/angelovati/aostore/issues
+port: 3746
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: angelovati
+submission: https://github.com/angelovati/aostore

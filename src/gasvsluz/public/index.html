@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gas vs Luz</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icon.svg" alt="" width="32" height="32">
+      <div>
+        <h1>Gas vs Luz</h1>
+        <p class="muted">¿Lo que no gastás en calefacción lo gastás en refrigeración?</p>
+      </div>
+    </div>
+    <div class="sync">
+      <div class="fuentes" id="fuentes"></div>
+      <button id="btn-actualizar" class="btn">Actualizar</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="avisos"></div>
+
+    <section class="card barra">
+      <p><span class="dot gas"></span>Gas (calefacción, agua caliente, cocina) · <span class="dot luz"></span>Luz (aire acondicionado, heladera, iluminación…)</p>
+      <div class="seg" role="group" aria-label="Qué plata comparar">
+        <button type="button" data-dinero="pesos" aria-pressed="true">Total facturado</button>
+        <button type="button" data-dinero="pesosEnergia" aria-pressed="false">Solo energía</button>
+        <button type="button" data-dinero="pesosHoy" aria-pressed="false">A precios de hoy</button>
+      </div>
+    </section>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <div class="barra">
+        <h2>¿Se compensan? Lo que cada energía suma por encima de su mes más bajo</h2>
+        <div class="seg" role="group" aria-label="Unidad del gráfico">
+          <button type="button" data-extras="plata" aria-pressed="true">Plata</button>
+          <button type="button" data-extras="kwh" aria-pressed="false">kWh</button>
+        </div>
+      </div>
+      <p class="muted small" id="extras-sub"></p>
+      <div class="chart alto"><canvas id="ch-extras" role="img" aria-label="Gasto extra de gas y de luz sobre su mes más barato"></canvas></div>
+    </section>
+
+    <section class="grid2">
+      <article class="card">
+        <h2>Gasto por mes</h2>
+        <p class="muted small" id="gasto-sub">Gas + luz, y el total del hogar</p>
+        <div class="chart"><canvas id="ch-gasto" role="img" aria-label="Gasto mensual de gas y de luz"></canvas></div>
+      </article>
+      <article class="card">
+        <h2>Cómo se reparte la plata</h2>
+        <p class="muted small">Porcentaje del gasto en energía de cada mes</p>
+        <div class="chart"><canvas id="ch-reparto" role="img" aria-label="Porcentaje del gasto en gas y en luz"></canvas></div>
+      </article>
+    </section>
+
+    <section class="grid2">
+      <article class="card">
+        <h2>Energía del hogar, en kWh</h2>
+        <p class="muted small" id="energia-sub">Gas pasado a kWh equivalentes + luz en kWh</p>
+        <div class="chart"><canvas id="ch-energia" role="img" aria-label="Energía consumida por mes, gas y luz en kWh"></canvas></div>
+      </article>
+      <article class="card">
+        <h2>Consumo en sus unidades</h2>
+        <p class="muted small">Gas en m³ (barras, eje izquierdo) y luz en kWh (línea, eje derecho)</p>
+        <div class="chart"><canvas id="ch-unidades" role="img" aria-label="Consumo de gas en metros cúbicos y de luz en kWh"></canvas></div>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>¿Cuál energía sale más cara?</h2>
+      <p class="muted small" id="precio-sub">Pesos por cada kWh de energía comprada (el gas, por kWh equivalente)</p>
+      <div class="chart"><canvas id="ch-precio" role="img" aria-label="Precio por kWh de gas y de luz"></canvas></div>
+    </section>
+
+    <section class="card">
+      <h2>Mes a mes</h2>
+      <div class="table-wrap">
+        <table id="tabla">
+          <thead>
+            <tr>
+              <th>Mes</th>
+              <th class="num">Gas m³</th><th class="num">Gas kWh eq.</th><th class="num">Gas $</th>
+              <th class="num">Luz kWh</th><th class="num">Luz $</th>
+              <th class="num">Total $</th><th class="num">% gas</th><th>Notas</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card nota" id="nota"></section>
+  </main>
+
+  <script src="vendor/chart.umd.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: aostore-gasvsluz_web_1
+      APP_PORT: 3000
+
+  web:
+    image: ghcr.io/angelovati/aostore-gasvsluz:0.1.0
+    restart: on-failure
+    user: "1000:1000"
+    environment:
+      PORT: 3000
+      DATA_DIR: /data
+      TZ: America/Argentina/Buenos_Aires
+      # The Gas Junín and Luz EDENSA apps, reached by their container name
+      GAS_URL: http://aostore-gasjunin_web_1:3000
+      LUZ_URL: http://aostore-luzedensa_web_1:3000
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
