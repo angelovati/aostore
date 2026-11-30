@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- AO Store icon: blue gradient square with a graduation cap over a receipt -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c5cab"/>
+      <stop offset="1" stop-color="#0d366b"/>
+    </linearGradient>
+    <linearGradient id="sym" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe27a"/>
+      <stop offset="1" stop-color="#f5a524"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <path d="M78 112h100v96l-12-9-13 9-12-9-13 9-12-9-13 9-12-9-13 9z" fill="#fff6d6"/>
+  <path d="M96 140h64M96 160h64M96 180h40" stroke="#1c5cab" stroke-width="8" stroke-linecap="round"/>
+  <path d="M128 48 36 88l92 40 92-40z" fill="url(#sym)" stroke="#fff6d6" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M206 94v44" stroke="#ffe27a" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="206" cy="144" r="9" fill="#f5a524"/>
+</svg>
