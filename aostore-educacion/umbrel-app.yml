@@ -1,0 +1,39 @@
+manifestVersion: 1
+id: aostore-educacion
+category: finance
+name: Gastos de Educación
+version: "0.1.0"
+tagline: Recibos y facturas del colegio, con sus comprobantes y la conciliación automática
+icon: https://raw.githubusercontent.com/angelovati/aostore/HEAD/src/educacion/public/icon.svg
+description: >-
+  Registro de los gastos de educación de tus hijos: cargás cada pago (el recibo de la
+  transferencia) y cada factura que manda el colegio, con su PDF o una foto adjunta para
+  descargarla cuando la necesites.
+
+
+  Al cargar una factura, la app te propone automáticamente a qué recibos corresponde:
+  recibos completos que suman justo el importe o, si no hay una combinación exacta, los
+  pagos más cercanos con una imputación parcial del último. Avisa qué pagos siguen sin
+  factura, qué facturas no tienen recibos que las respalden y qué comprobantes no tienen
+  el archivo.
+
+
+  Cada comprobante se asigna a un alumno (o queda compartido, por ejemplo una transferencia
+  que paga la cuota de dos hermanos), y el panel se puede filtrar por alumno. Se pueden
+  importar las filas de una planilla de Excel y bajar un backup .zip con todo.
+
+
+  Configuración: no necesita configuración.
+releaseNotes: ""
+developer: angelovati
+website: https://github.com/angelovati/aostore
+dependencies: []
+repo: https://github.com/angelovati/aostore/tree/HEAD/src/educacion
+support: https://github.com/angelovati/aostore/issues
+port: 3747
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: angelovati
+submission: https://github.com/angelovati/aostore

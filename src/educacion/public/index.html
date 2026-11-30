@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gastos de Educación</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icon.svg" alt="" width="32" height="32">
+      <div>
+        <h1>Gastos de Educación</h1>
+        <p class="muted" id="sub">Recibos y facturas del colegio, con sus comprobantes</p>
+      </div>
+    </div>
+    <div class="sync">
+      <div class="seg" id="seg-alumno" role="group" aria-label="Alumno"></div>
+      <button id="btn-nuevo" class="btn primary">+ Cargar comprobante</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="avisos"></div>
+    <section id="pendiente" class="pendiente" hidden></section>
+    <section class="kpis" id="kpis"></section>
+
+    <section class="grid2" id="graficos">
+      <article class="card">
+        <h2>Mes a mes</h2>
+        <p class="muted small"><span class="dot recibo"></span>Pagado (recibos) y <span class="dot factura"></span>facturado por el colegio, en pesos</p>
+        <div class="chart"><canvas id="ch-mes" role="img" aria-label="Barras por mes con lo pagado y lo facturado"></canvas></div>
+      </article>
+      <article class="card">
+        <h2>Por año</h2>
+        <p class="muted small">Totales de cada año: lo facturado es lo que se puede deducir en Ganancias</p>
+        <div class="chart"><canvas id="ch-anio" role="img" aria-label="Barras por año con lo pagado y lo facturado"></canvas></div>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="filtros">
+        <div>
+          <h2>Comprobantes</h2>
+          <p class="muted small">Tocá una fila para ver a qué corresponde, adjuntar o descargar el archivo.</p>
+        </div>
+        <div class="seg" id="seg-filtro" role="group" aria-label="Filtro">
+          <button data-f="todos" aria-pressed="true">Todos</button>
+          <button data-f="pendientes" aria-pressed="false">Pendientes</button>
+          <button data-f="recibo" aria-pressed="false">Recibos</button>
+          <button data-f="factura" aria-pressed="false">Facturas</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="tabla">
+          <thead><tr><th>Fecha</th><th>Alumno</th><th>Comprobante</th><th>Número</th><th class="num">Importe</th><th>Referencia</th><th>Conciliación</th><th>Archivo</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="card" id="detalle" hidden></section>
+
+    <section class="card backup">
+      <div>
+        <h2>Importar desde Excel</h2>
+        <p class="muted small">Copiá las filas de tu planilla (Fecha, Comprobante, Número, Importe, Referencia) y pegalas. Las facturas se concilian solas.</p>
+      </div>
+      <div class="acciones"><button class="btn" id="btn-importar">Pegar filas…</button></div>
+    </section>
+
+    <section class="card backup">
+      <div>
+        <h2>Backup de los datos</h2>
+        <p class="muted small">Un .zip con todos los comprobantes y sus archivos adjuntos.</p>
+      </div>
+      <div class="acciones">
+        <a class="btn" href="api/backup" download>Descargar backup</a>
+        <button class="btn ghost" id="btn-restaurar">Restaurar…</button>
+        <input type="file" id="file-restaurar" accept=".zip,application/zip" hidden>
+      </div>
+    </section>
+
+    <section class="card nota">
+      <h2>Cómo se concilia</h2>
+      <p>Cuando cargás una factura, la app busca recibos del mismo alumno (o compartidos) que todavía no estén facturados. Primero prueba con recibos completos de antes de la fecha de la factura que sumen justo el importe, eligiendo los más recientes. Si no hay una combinación exacta, toma los recibos más cercanos a la factura y del último usa solo la parte que falta (imputación parcial): el resto de ese recibo queda esperando otra factura.</p>
+      <p>Siempre podés revisar y cambiar la propuesta antes de guardar. Un recibo sin alumno es <b>compartido</b>: sirve, por ejemplo, para una transferencia que pagó la cuota de los dos.</p>
+    </section>
+  </main>
+
+  <dialog id="dlg-comp" class="ancho">
+    <form method="dialog" id="form-comp">
+      <h2 id="dlg-titulo">Cargar comprobante</h2>
+      <div class="form">
+        <div class="full campo">Tipo
+          <span class="seg" id="seg-tipo" role="group" aria-label="Tipo de comprobante">
+            <button type="button" data-t="recibo" aria-pressed="true">Recibo (pago)</button>
+            <button type="button" data-t="factura" aria-pressed="false">Factura del colegio</button>
+          </span>
+        </div>
+        <label>Alumno
+          <input name="alumno" list="lista-alumnos" placeholder="Compartido" autocomplete="off">
+        </label>
+        <label>Fecha <input name="fecha" type="date" required></label>
+        <label>Número <input name="numero" autofocus required autocomplete="off" placeholder="00001-00003790"></label>
+        <label>Importe <input name="importe" required inputmode="decimal" autocomplete="off" placeholder="116.000"></label>
+        <label class="full">Referencia <input name="referencia" autocomplete="off" placeholder="CUOTA MAYO / código de la transferencia"></label>
+        <label class="full">Nota <input name="nota" autocomplete="off"></label>
+        <label class="full">Archivo (PDF o foto) <input name="archivo" type="file" accept="application/pdf,image/*"></label>
+      </div>
+      <div id="bloque-imps" hidden>
+        <h2>Corresponde a estos recibos</h2>
+        <p class="muted small" id="imps-ayuda">Propuesta automática: revisala antes de guardar.</p>
+        <div class="cand" id="cand"></div>
+        <div class="cand-sum" id="cand-sum"></div>
+      </div>
+      <p class="error-form" id="err-comp"></p>
+      <div class="acciones">
+        <button type="button" class="btn ghost" value="cancel" id="btn-cancelar">Cancelar</button>
+        <button type="submit" class="btn primary" id="btn-guardar">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-importar" class="ancho">
+    <form method="dialog" id="form-importar">
+      <h2>Importar desde Excel</h2>
+      <p class="muted small">Una fila por comprobante, columnas Fecha, Comprobante (Recibo o Factura), Número, Importe y Referencia. La fila de títulos y las columnas de más se ignoran; los repetidos no se vuelven a cargar.</p>
+      <label>Alumno de estas filas <input name="alumno" list="lista-alumnos" placeholder="Compartido" autocomplete="off"></label>
+      <label>Filas <textarea name="texto" required placeholder="19/12/25&#9;Recibo&#9;123456789012&#9;(100.000)&#9;CUOTA"></textarea></label>
+      <p class="error-form" id="err-importar"></p>
+      <div class="acciones">
+        <button type="button" class="btn ghost" id="btn-cancelar-imp">Cancelar</button>
+        <button type="submit" class="btn primary">Importar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <datalist id="lista-alumnos"></datalist>
+
+  <script src="vendor/chart.umd.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
