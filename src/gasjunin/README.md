@@ -52,8 +52,8 @@ Al final del panel, **Descargar backup** baja un `.zip` con `db.json` y todos lo
 guarda una copia de los datos actuales en `respaldos/`). También por API:
 
 ```bash
-curl -o gasjunin-backup.zip http://<umbrel>:3744/api/backup
-curl -X POST --data-binary @gasjunin-backup.zip http://<umbrel>:3744/api/backup
+curl -o gasjunin-backup.zip http://<umbrel>:3748/api/backup
+curl -X POST --data-binary @gasjunin-backup.zip http://<umbrel>:3748/api/backup
 ```
 
 Si se mejora la lectura de los PDF (`PARSER_VERSION` en `lib/sync.js`), al arrancar se vuelven a

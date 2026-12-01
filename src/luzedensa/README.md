@@ -70,8 +70,8 @@ Al final del panel, **Descargar backup** baja un `.zip` con `db.json` y todos lo
 guarda una copia de los datos actuales en `respaldos/`). También por API:
 
 ```bash
-curl -o luzedensa-backup.zip http://<umbrel>:3745/api/backup
-curl -X POST --data-binary @luzedensa-backup.zip http://<umbrel>:3745/api/backup
+curl -o luzedensa-backup.zip http://<umbrel>:3749/api/backup
+curl -X POST --data-binary @luzedensa-backup.zip http://<umbrel>:3749/api/backup
 ```
 
 Si se mejora la lectura de los PDF (`PARSER_VERSION` en `lib/sync.js`), al arrancar se vuelven a

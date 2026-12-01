@@ -51,5 +51,5 @@ de las apps está apagada, sigue mostrando sus últimos datos y avisa.
 ```bash
 npm install
 npm test
-GAS_URL=http://localhost:3744 LUZ_URL=http://localhost:3745 DATA_DIR=./data node server.js
+GAS_URL=http://localhost:3748 LUZ_URL=http://localhost:3749 DATA_DIR=./data node server.js
 ```
