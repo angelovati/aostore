@@ -2,7 +2,7 @@ manifestVersion: 1
 id: aostore-gasjunin
 category: finance
 name: Gas Junín
-version: "0.1.1"
+version: "0.1.2"
 tagline: Tus facturas de gas de Grupo Servicios Junín, con consumo y precio del m³
 icon: https://raw.githubusercontent.com/angelovati/aostore/HEAD/src/gasjunin/public/icon.svg
 description: >-
@@ -26,14 +26,14 @@ description: >-
   PWD (contraseña) de la app. Opcionales: DESDE (fecha desde la que se siguen
   las facturas, AAAA-MM-DD) y HORA_REVISION (hora de la revisión diaria).
 releaseNotes: >-
-  Corrige que la contraseña configurada en PWD no llegara a la app y se
-  mostrara "Faltan las credenciales".
+  La app pasa al puerto 3748 (antes 3744, que usa FamilySync). Ahora se abre
+  en http://umbrel.local:3748.
 developer: angelovati
 website: https://github.com/angelovati/aostore
 dependencies: []
 repo: https://github.com/angelovati/aostore/tree/HEAD/src/gasjunin
 support: https://github.com/angelovati/aostore/issues
-port: 3744
+port: 3748
 gallery: []
 path: ""
 defaultUsername: ""
