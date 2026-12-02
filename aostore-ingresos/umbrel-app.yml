@@ -1,0 +1,36 @@
+manifestVersion: 1
+id: aostore-ingresos
+category: finance
+name: Ingresos
+version: "0.1.0"
+tagline: Tus ingresos en pesos y dólares contra el IPC, el CER y el dólar
+icon: https://raw.githubusercontent.com/angelovati/aostore/HEAD/src/ingresos/public/icon.svg
+description: >-
+  Registro de tus ingresos (sueldo, aguinaldo, bonos, trabajos extra o lo que quieras) con
+  categorías, cuentas y monedas propias. El peso y el dólar vienen cargados; podés sumar otras
+  monedas con su tipo de cambio.
+
+
+  El panel compara tus ingresos, eligiendo las categorías que te interesan, contra la inflación
+  (IPC del INDEC), el CER del BCRA y el dólar oficial, mayorista, MEP o blue: cuánto vale tu
+  sueldo en dólares mes a mes, cuánto es a precios de hoy y si le ganaste o perdiste a cada
+  indicador. Los indicadores se bajan solos todos los días de fuentes públicas.
+
+
+  Se pueden importar y exportar los ingresos en CSV y bajar un backup de todos los datos.
+
+
+  Configuración: no necesita configuración.
+releaseNotes: ""
+developer: angelovati
+website: https://github.com/angelovati/aostore
+dependencies: []
+repo: https://github.com/angelovati/aostore/tree/HEAD/src/ingresos
+support: https://github.com/angelovati/aostore/issues
+port: 3752
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: angelovati
+submission: https://github.com/angelovati/aostore

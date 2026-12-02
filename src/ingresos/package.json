@@ -1,0 +1,11 @@
+{
+  "name": "aostore-ingresos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Seguimiento de ingresos en pesos y dólares, comparados con el dólar, el IPC y el CER",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node --test test/*.test.js" },
+  "engines": { "node": ">=20" },
+  "license": "MIT",
+  "dependencies": { "chart.js": "^4.4.7" }
+}

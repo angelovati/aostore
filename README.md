@@ -16,6 +16,7 @@ Community app store for [umbrelOS](https://umbrel.com).
 | [Gas Junín](aostore-gasjunin) | Daily check of your Grupo Servicios Junín gas bills, with consumption, price per m³ and pending payments |
 | [Gastos de Educación](aostore-educacion) | Log of school receipts and invoices with attached files, automatic invoice-to-payment matching and per-child view |
 | [Gas vs Luz](aostore-gasvsluz) | Compares month by month the gas and electricity used and paid, from Gas Junín and Luz EDENSA |
+| [Ingresos](aostore-ingresos) | Track your income in pesos and dollars against inflation (CPI), the CER and the dollar |
 | [Luz EDENSA](aostore-luzedensa) | Daily check of your EDENSA electricity bills, with consumption in kWh, price per kWh and pending payments |
 | [FamilySync](aostore-familysync) | Family calendar for medical appointments, payments, vaccines and car maintenance |
 | [Compras del Hogar](aostore-compras) | Compares supermarket prices and stock in Argentina and tells you where to buy each product |
@@ -39,8 +40,8 @@ Pin images by version and digest, and pick a `port` that no other umbrelOS app u
 ## App source code
 
 Apps built in this repo keep their source under `src/<app>`. The
-`Compras image`, `FamilySync image`, `Gas Junin image`, `Gas vs Luz image`, `Gastos de Educación image`, `Luz EDENSA image`, `microsocks image` and `WaBridge image` workflows test
-`src/compras`, `src/educacion`, `src/familysync`, `src/gasjunin`, `src/gasvsluz`, `src/luzedensa`, `src/microsocks` and `src/wabridge` and publish `ghcr.io/angelovati/aostore-<app>` for amd64 and
+`Compras image`, `FamilySync image`, `Gas Junin image`, `Gas vs Luz image`, `Gastos de Educación image`, `Ingresos image`, `Luz EDENSA image`, `microsocks image` and `WaBridge image` workflows test
+`src/compras`, `src/educacion`, `src/familysync`, `src/gasjunin`, `src/gasvsluz`, `src/ingresos`, `src/luzedensa`, `src/microsocks` and `src/wabridge` and publish `ghcr.io/angelovati/aostore-<app>` for amd64 and
 arm64 on every push to the default branch.
 After the first publish, make the package public in GitHub and pin its digest in
 `aostore-<app>/docker-compose.yml`.
