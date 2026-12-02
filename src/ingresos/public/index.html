@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ingresos</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icon.svg" alt="" width="32" height="32">
+      <div>
+        <h1>Ingresos</h1>
+        <p class="muted" id="sub">Tus ingresos contra la inflación, el CER y el dólar</p>
+      </div>
+    </div>
+    <div class="sync">
+      <span class="muted" id="sync-text">Cargando…</span>
+      <button id="btn-actualizar" class="btn">Actualizar indicadores</button>
+    </div>
+  </header>
+
+  <main>
+    <nav class="seg tabs" id="tabs" aria-label="Secciones">
+      <button data-vista="panel" aria-pressed="true">Panel</button>
+      <button data-vista="ingresos" aria-pressed="false">Ingresos</button>
+      <button data-vista="config" aria-pressed="false">Configuración</button>
+    </nav>
+
+    <div id="avisos"></div>
+
+    <!-- ============ Panel ============ -->
+    <div class="vista" id="v-panel">
+      <section class="card filtros">
+        <div class="filtro">
+          <span class="etq">Categorías</span>
+          <div class="chips" id="f-categorias"></div>
+        </div>
+        <div class="filtro-fila">
+          <div class="filtro">
+            <span class="etq">Período</span>
+            <div class="seg" id="f-meses">
+              <button data-v="12">12 meses</button>
+              <button data-v="24">24 meses</button>
+              <button data-v="60">5 años</button>
+              <button data-v="0">Todo</button>
+            </div>
+          </div>
+          <div class="filtro">
+            <span class="etq">Dólar</span>
+            <div class="seg" id="f-dolar"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="kpis" id="kpis"></section>
+
+      <section class="card">
+        <div class="barra">
+          <div>
+            <h2>Ingresos contra los indicadores</h2>
+            <p class="muted small" id="sub-comp">Todo en base 100 en el primer mes del período</p>
+          </div>
+          <div class="seg" id="f-comp">
+            <button data-v="indice">Evolución</button>
+            <button data-v="poder">Poder de compra</button>
+          </div>
+        </div>
+        <div class="chart alto"><canvas id="ch-comp" role="img" aria-label="Evolución de los ingresos comparada con el IPC, el CER y el dólar"></canvas></div>
+      </section>
+
+      <section class="grid2">
+        <article class="card">
+          <h2>Ingresos en dólares</h2>
+          <p class="muted small" id="sub-usd">US$ por mes, al dólar del día de cada cobro</p>
+          <div class="chart"><canvas id="ch-usd" role="img" aria-label="Ingresos mensuales en dólares"></canvas></div>
+        </article>
+        <article class="card">
+          <h2>Ingresos a precios de hoy</h2>
+          <p class="muted small" id="sub-real">Pesos ajustados por IPC</p>
+          <div class="chart"><canvas id="ch-real" role="img" aria-label="Ingresos mensuales nominales y ajustados por inflación"></canvas></div>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>Por categoría</h2>
+        <p class="muted small">Pesos por mes en cada categoría elegida</p>
+        <div class="chart"><canvas id="ch-cat" role="img" aria-label="Ingresos mensuales por categoría"></canvas></div>
+      </section>
+
+      <section class="card">
+        <h2>Mes a mes</h2>
+        <p class="muted small">Los meses son los del período al que corresponde cada ingreso, no los del cobro</p>
+        <div class="table-wrap">
+          <table id="t-meses">
+            <thead><tr>
+              <th>Mes</th><th class="num">Pesos</th><th class="num">Dólares</th><th class="num">Dólar</th>
+              <th class="num">A precios de hoy</th><th class="num">Var. mensual</th><th class="num">Real vs. año anterior</th><th class="num">Poder vs. IPC</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card nota">
+        <h2>Cómo se arma</h2>
+        <p>Cada ingreso se suma al <b>mes al que corresponde</b> (el sueldo de noviembre cobrado el 1 de diciembre cuenta en noviembre). Los dólares se calculan con la cotización del <b>día del cobro</b>: para pasar pesos a dólares se usa el precio de venta, y para pasar dólares a pesos, el de compra. Si cargaste un tipo de cambio en el ingreso, se usa ese.</p>
+        <p><b>Evolución</b>: tus ingresos, el IPC, el CER y el dólar valen 100 en el primer mes con ingresos del período. Si tu línea queda arriba de la del IPC, le ganaste a la inflación. <b>Poder de compra</b>: tus ingresos divididos por cada indicador; arriba de 100, ganaste; abajo, perdiste.</p>
+        <p>IPC: índice nacional del INDEC (datos.gob.ar), completado con la inflación mensual de ArgentinaDatos. CER: BCRA, al último día de cada mes. Dólar: ArgentinaDatos (oficial, mayorista, MEP y blue). Los meses sin IPC publicado todavía quedan sin ajustar y se marcan.</p>
+        <div class="fuentes" id="fuentes"></div>
+      </section>
+    </div>
+
+    <!-- ============ Ingresos ============ -->
+    <div class="vista" id="v-ingresos" hidden>
+      <section class="card">
+        <div class="barra">
+          <div>
+            <h2 id="form-titulo">Cargar un ingreso</h2>
+            <p class="muted small">El monto en la moneda en que lo cobraste</p>
+          </div>
+        </div>
+        <form id="f-ingreso" class="form" autocomplete="off">
+          <label>Fecha de cobro <input type="date" name="fecha" required></label>
+          <label>Mes al que corresponde <input type="month" name="periodo" required></label>
+          <label>Categoría <select name="categoria" required></select></label>
+          <label>Cuenta <select name="cuenta"></select></label>
+          <label>Moneda <select name="moneda" required></select></label>
+          <label>Monto <input name="monto" inputmode="decimal" placeholder="1.234.567,89" required></label>
+          <label id="l-tc">Tipo de cambio <input name="tipoCambio" inputmode="decimal" placeholder="Opcional"></label>
+          <label class="ancho">Nota <input name="nota" maxlength="200" placeholder="Opcional"></label>
+          <div class="acciones ancho">
+            <button type="button" class="btn ghost" id="btn-cancelar" hidden>Cancelar</button>
+            <button type="submit" class="btn primary" id="btn-guardar">Guardar ingreso</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="barra">
+          <div>
+            <h2>Ingresos cargados</h2>
+            <p class="muted small" id="sub-lista"></p>
+          </div>
+          <label class="inline">Año <select id="f-anio"></select></label>
+        </div>
+        <div class="table-wrap">
+          <table id="t-ingresos">
+            <thead><tr><th>Cobro</th><th>Mes</th><th>Categoría</th><th>Cuenta</th><th class="num">Monto</th><th>Nota</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card backup">
+        <div>
+          <h2>Planilla</h2>
+          <p class="muted small">CSV separado por punto y coma con las columnas fecha;periodo;categoria;cuenta;moneda;monto;tipo_cambio;nota. Al importar, las categorías y cuentas nuevas se crean solas.</p>
+        </div>
+        <div class="acciones">
+          <a class="btn" href="api/ingresos.csv" download>Exportar CSV</a>
+          <button class="btn ghost" id="btn-importar">Importar CSV…</button>
+          <input type="file" id="in-csv" accept=".csv,text/csv,text/plain" hidden>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ Configuración ============ -->
+    <div class="vista" id="v-config" hidden>
+      <section class="grid2">
+        <article class="card">
+          <div class="barra">
+            <div><h2>Categorías</h2><p class="muted small">De dónde viene cada ingreso</p></div>
+            <button class="btn" data-nuevo="categoria">Agregar</button>
+          </div>
+          <div class="table-wrap"><table id="t-categorias"><thead><tr><th>Nombre</th><th class="num">Ingresos</th><th></th></tr></thead><tbody></tbody></table></div>
+        </article>
+        <article class="card">
+          <div class="barra">
+            <div><h2>Cuentas</h2><p class="muted small">Dónde los cobrás</p></div>
+            <button class="btn" data-nuevo="cuenta">Agregar</button>
+          </div>
+          <div class="table-wrap"><table id="t-cuentas"><thead><tr><th>Nombre</th><th>Tipo</th><th>Moneda</th><th class="num">Ingresos</th><th></th></tr></thead><tbody></tbody></table></div>
+        </article>
+      </section>
+      <section class="card">
+        <div class="barra">
+          <div><h2>Monedas</h2><p class="muted small">El peso es la base. El dólar usa la cotización elegida en el panel. Otras monedas llevan el tipo de cambio en cada ingreso.</p></div>
+          <button class="btn" data-nuevo="moneda">Agregar</button>
+        </div>
+        <div class="table-wrap"><table id="t-monedas"><thead><tr><th>Código</th><th>Nombre</th><th>Símbolo</th><th>Cotización</th><th></th></tr></thead><tbody></tbody></table></div>
+      </section>
+
+      <section class="card backup">
+        <div>
+          <h2>Backup de los datos</h2>
+          <p class="muted small">Un .zip con tus ingresos, categorías, cuentas y monedas. Los indicadores se vuelven a bajar solos.</p>
+        </div>
+        <div class="acciones">
+          <a class="btn" href="api/backup" download>Descargar backup</a>
+          <button class="btn ghost" id="btn-restaurar">Restaurar…</button>
+          <input type="file" id="in-zip" accept=".zip,application/zip" hidden>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="dlg">
+    <form method="dialog" id="dlg-form">
+      <h2 id="dlg-titulo"></h2>
+      <p class="muted small" id="dlg-texto"></p>
+      <div id="dlg-campos"></div>
+      <p class="dlg-error" id="dlg-error" hidden></p>
+      <div class="acciones">
+        <button type="button" class="btn ghost" id="dlg-cancelar">Cancelar</button>
+        <button value="ok" class="btn primary" id="dlg-ok">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="vendor/chart.umd.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

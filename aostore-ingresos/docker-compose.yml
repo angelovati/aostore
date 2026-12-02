@@ -1,0 +1,20 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: aostore-ingresos_web_1
+      APP_PORT: 3000
+
+  web:
+    image: ghcr.io/angelovati/aostore-ingresos:0.1.0
+    restart: on-failure
+    user: "1000:1000"
+    environment:
+      PORT: 3000
+      DATA_DIR: /data
+      TZ: America/Argentina/Buenos_Aires
+      # Local hour of the daily refresh of the indicators
+      HORA_REVISION: "9"
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
