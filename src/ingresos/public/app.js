@@ -158,7 +158,7 @@ function renderHeader() {
 
 const NOMBRES_FUENTE = {
   dolar_oficial: 'Dólar oficial', dolar_bolsa: 'Dólar MEP', dolar_blue: 'Dólar blue',
-  ipc_indec: 'IPC INDEC', inflacion: 'Inflación mensual', cer: 'CER',
+  ipc_indec: 'IPC INDEC', inflacion: 'Inflación mensual', cer: 'CER', uva: 'UVA',
 };
 
 function renderAvisos() {
@@ -250,7 +250,7 @@ function renderKpis() {
     }
     if (ui.poder.ipc != null && ui.mes !== pan.base) {
       const d = ui.poder.ipc - 100;
-      const extra = [ui.poder.cer != null ? `CER ${signo(ui.poder.cer - 100)}` : null, ui.poder.dolar != null ? `dólar ${signo(ui.poder.dolar - 100)}` : null].filter(Boolean).join(' · ');
+      const extra = [ui.poder.cer != null ? `CER ${signo(ui.poder.cer - 100)}` : null, ui.poder.uva != null ? `UVA ${signo(ui.poder.uva - 100)}` : null, ui.poder.dolar != null ? `dólar ${signo(ui.poder.dolar - 100)}` : null].filter(Boolean).join(' · ');
       out.push(kpi(`Contra el IPC, ${mesLabel(pan.base)} a ${mesLabel(ui.mes)}`, signo(d), extra ? `Contra ${extra}` : 'Ingresos vs. inflación acumulada', tono(d)));
     }
   }
@@ -325,11 +325,13 @@ function drawCharts() {
       linea('Tus ingresos', ms.map((m) => m.indice.ingreso), css('--ingreso'), { borderWidth: 3, pointRadius: pr, spanGaps: true, order: 0 }),
       linea('IPC', ms.map((m) => m.indice.ipc), css('--ipc'), { pointRadius: 0, order: 1 }),
       linea('CER', ms.map((m) => m.indice.cer), css('--cer'), { pointRadius: 0, borderDash: [6, 4], order: 2 }),
+      linea('UVA', ms.map((m) => m.indice.uva), css('--uva'), { pointRadius: 0, borderDash: [2, 3], order: 2 }),
       linea(`Dólar ${casaNombre().toLowerCase()}`, ms.map((m) => m.indice.dolar), css('--dolar'), { pointRadius: 0, order: 3 }),
     ]
     : [
       linea('vs. IPC', ms.map((m) => m.poder.ipc), css('--ipc'), { pointRadius: pr, spanGaps: true }),
       linea('vs. CER', ms.map((m) => m.poder.cer), css('--cer'), { pointRadius: pr, spanGaps: true, borderDash: [6, 4] }),
+      linea('vs. UVA', ms.map((m) => m.poder.uva), css('--uva'), { pointRadius: pr, spanGaps: true, borderDash: [2, 3] }),
       linea(`vs. dólar ${casaNombre().toLowerCase()}`, ms.map((m) => m.poder.dolar), css('--dolar'), { pointRadius: pr, spanGaps: true }),
       linea('Sin cambios', ms.map(() => 100), css('--muted'), { pointRadius: 0, pointHoverRadius: 0, borderWidth: 1, borderDash: [2, 3], tension: 0 }),
     ];

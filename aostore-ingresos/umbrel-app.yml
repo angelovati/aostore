@@ -2,8 +2,8 @@ manifestVersion: 1
 id: aostore-ingresos
 category: finance
 name: Ingresos
-version: "0.2.0"
-tagline: Tus ingresos en pesos y dólares contra el IPC, el CER y el dólar
+version: "0.3.0"
+tagline: Tus ingresos en pesos y dólares contra el IPC, el CER, la UVA y el dólar
 icon: https://raw.githubusercontent.com/angelovati/aostore/HEAD/src/ingresos/public/icon.svg
 description: >-
   Registro de tus ingresos (sueldo, aguinaldo, bonos, trabajos extra o lo que quieras) con
@@ -12,7 +12,7 @@ description: >-
 
 
   El panel compara tus ingresos, eligiendo las categorías que te interesan, contra la inflación
-  (IPC del INDEC), el CER del BCRA y el dólar oficial, MEP o blue: cuánto vale tu
+  (IPC del INDEC), el CER y la UVA del BCRA y el dólar oficial, MEP o blue: cuánto vale tu
   sueldo en dólares mes a mes, cuánto es a precios de hoy y si le ganaste o perdiste a cada
   indicador. Los indicadores se bajan solos todos los días de fuentes públicas.
 
@@ -21,7 +21,7 @@ description: >-
 
 
   Configuración: no necesita configuración.
-releaseNotes: "Período a elección (desde y hasta) en el panel. Se quita la comparación con el dólar mayorista."
+releaseNotes: "Nuevo índice UVA (BCRA) para comparar tus ingresos, igual que el IPC y el CER."
 developer: angelovati
 website: https://github.com/angelovati/aostore
 dependencies: []

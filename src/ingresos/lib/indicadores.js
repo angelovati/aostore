@@ -1,6 +1,6 @@
 // Public series used to compare incomes: dollar quotes (ArgentinaDatos), the consumer
 // price index (INDEC, through datos.gob.ar, extended with ArgentinaDatos' monthly
-// inflation) and the CER (BCRA). Each source is refreshed on its own: when one fails the
+// inflation), the CER and the UVA (BCRA). Each source is refreshed on its own: when one fails the
 // previous copy is kept.
 
 const URLS = {
@@ -8,6 +8,7 @@ const URLS = {
   ipc: 'https://apis.datos.gob.ar/series/api/series/?ids=148.3_INIVELNAL_DICI_M_26&limit=5000&format=json',
   inflacion: 'https://api.argentinadatos.com/v1/finanzas/indices/inflacion',
   cer: (offset) => `https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/30?desde=2002-01-01&limit=3000&offset=${offset}`,
+  uva: (offset) => `https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/31?desde=2016-03-01&limit=3000&offset=${offset}`,
 };
 
 const CASAS = {
@@ -105,10 +106,11 @@ async function getJson(fetchFn, url) {
   return res.json();
 }
 
-async function fetchCerPages(fetchFn) {
+// All pages of a BCRA v4 series (URLS.cer or URLS.uva)
+async function fetchBcraPages(fetchFn, urlFn) {
   const pages = [];
   for (let offset = 0; offset < 30000; offset += 3000) {
-    const json = await getJson(fetchFn, URLS.cer(offset));
+    const json = await getJson(fetchFn, urlFn(offset));
     pages.push(json);
     const count = json?.metadata?.resultset?.count ?? 0;
     if (offset + 3000 >= count) break;
@@ -143,8 +145,12 @@ async function actualizar(store, { fetch: fetchFn = globalThis.fetch, now = () =
   tareas.push(mark('ipc_indec', async () => { ind.ipcIndec = parseIpcSerie(await getJson(fetchFn, URLS.ipc)); return lastOf(ind.ipcIndec); }));
   tareas.push(mark('inflacion', async () => { ind.inflacion = parseInflacion(await getJson(fetchFn, URLS.inflacion)); return lastOf(ind.inflacion); }));
   tareas.push(mark('cer', async () => {
-    ind.cer = parseCer(await fetchCerPages(fetchFn));
+    ind.cer = parseCer(await fetchBcraPages(fetchFn, URLS.cer));
     return lastOf(ind.cer);
+  }));
+  tareas.push(mark('uva', async () => {
+    ind.uva = parseCer(await fetchBcraPages(fetchFn, URLS.uva));
+    return lastOf(ind.uva);
   }));
   await Promise.all(tareas);
 

@@ -13,7 +13,7 @@
       <img src="icon.svg" alt="" width="32" height="32">
       <div>
         <h1>Ingresos</h1>
-        <p class="muted" id="sub">Tus ingresos contra la inflación, el CER y el dólar</p>
+        <p class="muted" id="sub">Tus ingresos contra la inflación, el CER, la UVA y el dólar</p>
       </div>
     </div>
     <div class="sync">
@@ -73,7 +73,7 @@
             <button data-v="poder">Poder de compra</button>
           </div>
         </div>
-        <div class="chart alto"><canvas id="ch-comp" role="img" aria-label="Evolución de los ingresos comparada con el IPC, el CER y el dólar"></canvas></div>
+        <div class="chart alto"><canvas id="ch-comp" role="img" aria-label="Evolución de los ingresos comparada con el IPC, el CER, la UVA y el dólar"></canvas></div>
       </section>
 
       <section class="grid2">
@@ -112,8 +112,8 @@
       <section class="card nota">
         <h2>Cómo se arma</h2>
         <p>Cada ingreso se suma al <b>mes al que corresponde</b> (el sueldo de noviembre cobrado el 1 de diciembre cuenta en noviembre). Los dólares se calculan con la cotización del <b>día del cobro</b>: para pasar pesos a dólares se usa el precio de venta, y para pasar dólares a pesos, el de compra. Si cargaste un tipo de cambio en el ingreso, se usa ese.</p>
-        <p><b>Evolución</b>: tus ingresos, el IPC, el CER y el dólar valen 100 en el primer mes con ingresos del período. Si tu línea queda arriba de la del IPC, le ganaste a la inflación. <b>Poder de compra</b>: tus ingresos divididos por cada indicador; arriba de 100, ganaste; abajo, perdiste.</p>
-        <p>IPC: índice nacional del INDEC (datos.gob.ar), completado con la inflación mensual de ArgentinaDatos. CER: BCRA, al último día de cada mes. Dólar: ArgentinaDatos (oficial, MEP y blue). Los meses sin IPC publicado todavía quedan sin ajustar y se marcan.</p>
+        <p><b>Evolución</b>: tus ingresos, el IPC, el CER, la UVA y el dólar valen 100 en el primer mes con ingresos del período. Si tu línea queda arriba de la del IPC, le ganaste a la inflación. <b>Poder de compra</b>: tus ingresos divididos por cada indicador; arriba de 100, ganaste; abajo, perdiste.</p>
+        <p>IPC: índice nacional del INDEC (datos.gob.ar), completado con la inflación mensual de ArgentinaDatos. CER y UVA: BCRA, al último día de cada mes (la UVA existe desde marzo de 2016). Dólar: ArgentinaDatos (oficial, MEP y blue). Los meses sin IPC publicado todavía quedan sin ajustar y se marcan.</p>
         <div class="fuentes" id="fuentes"></div>
       </section>
     </div>

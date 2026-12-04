@@ -1,4 +1,4 @@
-// Monthly income series and their comparison with the dollar, the CPI and the CER.
+// Monthly income series and their comparison with the dollar, the CPI, the CER and the UVA.
 const { nextMes } = require('./indicadores');
 
 // Last [fecha, ...] row on or before `key` in an ascending array (binary search)
@@ -44,7 +44,7 @@ const ratio = (a, b) => (a == null || b == null || !b ? null : (a / b) * 100);
 
 /**
  * @param data      user data (monedas, categorias, ingresos)
- * @param ind       indicadores cache (dolar, ipc, cer)
+ * @param ind       indicadores cache (dolar, ipc, cer, uva)
  * @param opts.categorias  category ids to include (empty: all)
  * @param opts.casa        dollar quote: oficial | bolsa | blue
  * @param opts.meses       how many months back from `hasta` (0: since the first income)
@@ -85,11 +85,12 @@ function panel(data, ind, opts = {}) {
     if (usd != null) m.usd += usd;
   }
 
-  // Indicators per month: CPI level, CER and dollar at the end of the month (or today)
+  // Indicators per month: CPI level, CER, UVA and dollar at the end of the month (or today)
   for (const m of meses) {
     const corte = finDeMes(m.mes) < hoy ? finDeMes(m.mes) : hoy;
     m.ipc = ipc.get(m.mes) ?? null;
     m.cer = onOrBefore(ind.cer, corte)?.[1] ?? null;
+    m.uva = onOrBefore(ind.uva || [], corte)?.[1] ?? null;
     const q = onOrBefore(dolarRows, corte);
     m.dolar = q ? q[2] : null;
     // Pesos at prices of the last month with a CPI (months after it are left as they are)
@@ -106,12 +107,14 @@ function panel(data, ind, opts = {}) {
       usd: con && base ? ratio(m.usd, base.usd) : null,
       ipc: base ? ratio(m.ipc, base.ipc) : null,
       cer: base ? ratio(m.cer, base.cer) : null,
+      uva: base ? ratio(m.uva, base.uva) : null,
       dolar: base ? ratio(m.dolar, base.dolar) : null,
     };
     // Purchasing power: income index over each indicator's index (100 = kept the pace)
     m.poder = {
       ipc: ratio(m.indice.ingreso, m.indice.ipc),
       cer: ratio(m.indice.ingreso, m.indice.cer),
+      uva: ratio(m.indice.ingreso, m.indice.uva),
       dolar: ratio(m.indice.ingreso, m.indice.dolar),
     };
     m.ars = r2(m.ars);
