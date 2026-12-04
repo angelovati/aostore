@@ -125,8 +125,9 @@ const routes = [
   ['GET', /^\/api\/estado$/, () => estado()],
   ['GET', /^\/api\/panel$/, (req, p, url) => panel(store.data, store.indicadores, {
     categorias: (url.searchParams.get('categorias') || '').split(',').filter(Boolean),
-    casa: url.searchParams.get('dolar') || 'oficial',
+    casa: CASAS[url.searchParams.get('dolar')] ? url.searchParams.get('dolar') : 'oficial',
     meses: url.searchParams.get('meses') || 0,
+    desde: url.searchParams.get('desde') || undefined,
     hasta: url.searchParams.get('hasta') || undefined,
     hoy: localNow().date,
   })],

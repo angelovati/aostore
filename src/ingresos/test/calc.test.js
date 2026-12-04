@@ -69,6 +69,14 @@ test('filtro de meses, otra cotización y monedas con tipo de cambio manual', ()
   assert.equal(panel(d, IND, { casa: 'cripto' }).casa, 'oficial');
 });
 
+test('rango personalizado desde/hasta, aunque no llegue a hoy', () => {
+  const p = panel(datos(), IND, { hoy: '2026-04-10', desde: '2026-01', hasta: '2026-02', meses: 24 });
+  assert.deepEqual([p.desde, p.hasta], ['2026-01', '2026-02']);
+  assert.deepEqual(p.meses.map((m) => m.mes), ['2026-01', '2026-02']);
+  // Swapped ends are put in order
+  assert.deepEqual(panel(datos(), IND, { desde: '2026-03', hasta: '2026-02' }).meses.map((m) => m.mes), ['2026-02', '2026-03']);
+});
+
 test('sin ingresos ni indicadores no se rompe', () => {
   const p = panel(emptyData(), { dolar: {}, ipc: [], cer: [] }, { hoy: '2026-04-10' });
   assert.equal(p.base, null);

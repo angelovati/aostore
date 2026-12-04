@@ -61,7 +61,7 @@ test('actualizar baja todo, pagina el CER y guarda el estado de cada fuente', as
   const store = new Store(fs.mkdtempSync(path.join(os.tmpdir(), 'ingresos-ind-')));
   const f = await ind.actualizar(store, { fetch: fakeFetch() });
   assert.ok(Object.values(f).every((s) => s.ok));
-  assert.deepEqual(Object.keys(store.indicadores.dolar).sort(), ['blue', 'bolsa', 'mayorista', 'oficial']);
+  assert.deepEqual(Object.keys(store.indicadores.dolar).sort(), ['blue', 'bolsa', 'oficial']);
   assert.equal(store.indicadores.cer.length, 2);
   assert.deepEqual(store.indicadores.ipc.at(-1), ['2026-11', 210.12]);
   assert.ok(fs.existsSync(store.indFile));

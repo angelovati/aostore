@@ -76,7 +76,7 @@ let charts = [];
 let editando = null; // id of the income in the form
 
 const PREFS_KEY = 'ingresos-prefs';
-const prefs = { vista: 'panel', cats: null, meses: '24', dolar: 'oficial', comp: 'indice', anio: '', ...JSON.parse(localStorage.getItem(PREFS_KEY) || '{}') };
+const prefs = { vista: 'panel', cats: null, meses: '24', desde: '', hasta: '', dolar: 'oficial', comp: 'indice', anio: '', ...JSON.parse(localStorage.getItem(PREFS_KEY) || '{}') };
 const savePrefs = () => localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
 
 async function api(path, opts = {}) {
@@ -115,7 +115,11 @@ async function loadEstado() {
 }
 
 async function loadPanel() {
-  const q = new URLSearchParams({ meses: prefs.meses, dolar: prefs.dolar });
+  const q = new URLSearchParams({ meses: prefs.meses === 'rango' ? 0 : prefs.meses, dolar: prefs.dolar });
+  if (prefs.meses === 'rango') {
+    if (prefs.desde) q.set('desde', prefs.desde);
+    if (prefs.hasta) q.set('hasta', prefs.hasta);
+  }
   if (prefs.cats) q.set('categorias', prefs.cats.join(',') || '_ninguna');
   pan = await api(`api/panel?${q}`);
   renderPanel();
@@ -153,7 +157,7 @@ function renderHeader() {
 }
 
 const NOMBRES_FUENTE = {
-  dolar_oficial: 'Dólar oficial', dolar_mayorista: 'Dólar mayorista', dolar_bolsa: 'Dólar MEP', dolar_blue: 'Dólar blue',
+  dolar_oficial: 'Dólar oficial', dolar_bolsa: 'Dólar MEP', dolar_blue: 'Dólar blue',
   ipc_indec: 'IPC INDEC', inflacion: 'Inflación mensual', cer: 'CER',
 };
 
@@ -192,9 +196,21 @@ function renderFiltros() {
   $('#f-categorias').innerHTML = `<button class="chip todas" data-cat="*" aria-pressed="${todas}">Todas</button>`
     + est.categorias.map((c) => `<button class="chip" data-cat="${esc(c.id)}" aria-pressed="${!sel || sel.has(c.id)}"><span class="dot" style="background:${esc(c.color)}"></span>${esc(c.nombre)}</button>`).join('');
   $('#f-dolar').innerHTML = Object.entries(est.casas).map(([k, n]) => `<button data-v="${k}">${esc(n)}</button>`).join('');
+  if (!est.casas[prefs.dolar]) prefs.dolar = 'oficial';
   setSeg('#f-dolar', prefs.dolar);
   setSeg('#f-meses', prefs.meses);
+  renderRango();
   setSeg('#f-comp', prefs.comp);
+}
+
+// Custom range: defaults to the range on screen, so switching to it changes nothing at first
+function renderRango() {
+  const on = prefs.meses === 'rango';
+  $('#f-rango').hidden = !on;
+  if (!on) return;
+  const r = est.resumen || {};
+  $('#f-desde').value = prefs.desde || pan?.desde || r.desde || '';
+  $('#f-hasta').value = prefs.hasta || pan?.hasta || r.hasta || '';
 }
 
 function conIngresos() {
@@ -632,8 +648,10 @@ document.addEventListener('click', (e) => {
     const key = { 'f-meses': 'meses', 'f-dolar': 'dolar', 'f-comp': 'comp' }[seg.id];
     if (!key) return;
     prefs[key] = t.dataset.v;
+    if (key === 'meses' && t.dataset.v === 'rango' && !prefs.desde && pan) Object.assign(prefs, { desde: pan.desde, hasta: pan.hasta });
     savePrefs();
     setSeg(`#${seg.id}`, t.dataset.v);
+    if (key === 'meses') renderRango();
     return key === 'comp' ? renderPanel() : loadPanel();
   }
   if (t.dataset.editar) return editarIngreso(t.dataset.editar);
@@ -679,6 +697,14 @@ $('#f-ingreso').cuenta.addEventListener('change', (e) => {
 $('#f-ingreso').fecha.addEventListener('change', (e) => {
   if (!editando && /^\d{4}-\d{2}/.test(e.target.value)) e.target.form.periodo.value = e.target.value.slice(0, 7);
 });
+for (const id of ['desde', 'hasta']) {
+  $(`#f-${id}`).addEventListener('change', (e) => {
+    if (!/^\d{4}-\d{2}$/.test(e.target.value)) return;
+    prefs[id] = e.target.value;
+    savePrefs();
+    loadPanel();
+  });
+}
 $('#f-anio').addEventListener('change', (e) => { prefs.anio = e.target.value; savePrefs(); renderIngresos(); });
 $('#btn-importar').addEventListener('click', () => $('#in-csv').click());
 $('#in-csv').addEventListener('change', (e) => subirArchivo(e.target, 'api/importar', 'text/csv',

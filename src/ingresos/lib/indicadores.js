@@ -12,7 +12,6 @@ const URLS = {
 
 const CASAS = {
   oficial: 'Oficial',
-  mayorista: 'Mayorista',
   bolsa: 'MEP',
   blue: 'Blue',
 };
@@ -123,6 +122,9 @@ const lastOf = (arr) => (arr.length ? arr[arr.length - 1][0] : null);
 async function actualizar(store, { fetch: fetchFn = globalThis.fetch, now = () => new Date() } = {}) {
   const ind = store.indicadores;
   const fuentes = { ...(ind.fuentes || {}) };
+  // Drop quotes no longer offered (mayorista was removed in 0.2.0)
+  ind.dolar = Object.fromEntries(Object.entries(ind.dolar || {}).filter(([k]) => CASAS[k]));
+  for (const k of Object.keys(fuentes)) if (k.startsWith('dolar_') && !CASAS[k.slice(6)]) delete fuentes[k];
   const mark = (key, fn) => fn().then(
     (hasta) => { fuentes[key] = { ok: true, actualizado: now().toISOString(), hasta, error: null }; },
     (err) => {

@@ -46,9 +46,10 @@ const ratio = (a, b) => (a == null || b == null || !b ? null : (a / b) * 100);
  * @param data      user data (monedas, categorias, ingresos)
  * @param ind       indicadores cache (dolar, ipc, cer)
  * @param opts.categorias  category ids to include (empty: all)
- * @param opts.casa        dollar quote: oficial | mayorista | bolsa | blue
+ * @param opts.casa        dollar quote: oficial | bolsa | blue
  * @param opts.meses       how many months back from `hasta` (0: since the first income)
  * @param opts.hasta       last month (default: last month with incomes)
+ * @param opts.desde       first month; with it, `meses` is ignored (custom range)
  * @param opts.hoy         today, YYYY-MM-DD
  */
 function panel(data, ind, opts = {}) {
@@ -62,9 +63,11 @@ function panel(data, ind, opts = {}) {
   const ingresos = data.ingresos.filter((i) => cats.has(i.categoria));
 
   const periodos = ingresos.map((i) => i.periodo).sort();
-  const hasta = /^\d{4}-\d{2}$/.test(opts.hasta || '') ? opts.hasta : periodos[periodos.length - 1] || hoy.slice(0, 7);
+  const esMes = (v) => /^\d{4}-\d{2}$/.test(v || '');
+  let hasta = esMes(opts.hasta) ? opts.hasta : periodos[periodos.length - 1] || hoy.slice(0, 7);
   const n = Number(opts.meses) > 0 ? Number(opts.meses) : 0;
-  const desde = n ? nextMes(hasta, -(n - 1)) : periodos[0] || hasta;
+  let desde = esMes(opts.desde) ? opts.desde : n ? nextMes(hasta, -(n - 1)) : periodos[0] || hasta;
+  if (desde > hasta) [desde, hasta] = [hasta, desde];
   const meses = mesesEntre(desde, hasta).map((mes) => ({ mes, ars: 0, usd: 0, cantidad: 0, sinCotizacion: 0, porCategoria: {} }));
   const idx = new Map(meses.map((m, i) => [m.mes, i]));
 
