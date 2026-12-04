@@ -23,7 +23,7 @@ function emptyData() {
 }
 
 function emptyIndicadores() {
-  return { dolar: {}, ipc: [], ipcIndec: [], inflacion: [], cer: [], fuentes: {}, actualizado: null };
+  return { dolar: {}, ipc: [], ipcIndec: [], inflacion: [], cer: [], uva: [], fuentes: {}, actualizado: null };
 }
 
 function readJson(file, fallback) {

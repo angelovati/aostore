@@ -63,12 +63,16 @@ test('actualizar baja todo, pagina el CER y guarda el estado de cada fuente', as
   assert.ok(Object.values(f).every((s) => s.ok));
   assert.deepEqual(Object.keys(store.indicadores.dolar).sort(), ['blue', 'bolsa', 'oficial']);
   assert.equal(store.indicadores.cer.length, 2);
+  assert.equal(store.indicadores.uva.length, 2);
+  assert.ok(f.uva.ok);
   assert.deepEqual(store.indicadores.ipc.at(-1), ['2026-11', 210.12]);
   assert.ok(fs.existsSync(store.indFile));
 
   // A failing source keeps its previous copy and reports the error
   const f2 = await ind.actualizar(store, { fetch: fakeFetch(new Set(['bcra', 'datos.gob.ar'])) });
   assert.equal(f2.cer.ok, false);
+  assert.equal(f2.uva.ok, false);
+  assert.equal(store.indicadores.uva.length, 2);
   assert.match(f2.cer.error, /503/);
   assert.equal(store.indicadores.cer.length, 2);
   assert.deepEqual(store.indicadores.ipc.at(-1), ['2026-11', 210.12]);

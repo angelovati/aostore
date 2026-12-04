@@ -79,6 +79,7 @@ function estado() {
       fuentes: ind.fuentes || {},
       ipcHasta: ind.ipc?.length ? ind.ipc[ind.ipc.length - 1][0] : null,
       cerHasta: ind.cer?.length ? ind.cer[ind.cer.length - 1][0] : null,
+      uvaHasta: ind.uva?.length ? ind.uva[ind.uva.length - 1][0] : null,
     },
     monedas: data.monedas,
     categorias: data.categorias.map((c) => ({ ...c, usos: data.ingresos.filter((i) => i.categoria === c.id).length })),

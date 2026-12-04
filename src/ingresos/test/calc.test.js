@@ -11,6 +11,7 @@ const IND = {
   },
   ipc: [['2026-01', 100], ['2026-02', 110]],
   cer: [['2026-01-31', 50], ['2026-02-28', 52], ['2026-03-31', 55]],
+  uva: [['2026-01-31', 1000], ['2026-02-28', 1050], ['2026-03-31', 1200], ['2026-04-30', 1300]],
 };
 
 function datos() {
@@ -53,6 +54,8 @@ test('índices base 100, ajuste por IPC y poder de compra', () => {
   assert.equal(mar.real, 1320000);
   assert.equal(mar.indice.cer, 110);
   assert.equal(mar.poder.cer, 120);
+  assert.equal(mar.indice.uva, 120);
+  assert.equal(mar.poder.uva, 110);
 });
 
 test('filtro de meses, otra cotización y monedas con tipo de cambio manual', () => {

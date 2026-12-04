@@ -195,13 +195,14 @@ tbody tr { cursor: default; }
 @media (max-width: 640px) { .top { position: static; } }
 
 /* Ingresos: semantic series colors for the indicators */
-:root { --ingreso: #2a78d6; --ipc: #eb6834; --cer: #7a5cd6; --dolar: #1a9e75; --nominal: #b9c9de; }
+:root { --ingreso: #2a78d6; --ipc: #eb6834; --cer: #7a5cd6; --uva: #c2477f; --dolar: #1a9e75; --nominal: #b9c9de; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --ingreso: #4a93ea; --ipc: #e8743f; --cer: #9b82ea; --dolar: #2fb88b; --nominal: #34465c; }
+  :root:not([data-theme="light"]) { --ingreso: #4a93ea; --ipc: #e8743f; --cer: #9b82ea; --uva: #e06a9f; --dolar: #2fb88b; --nominal: #34465c; }
 }
 .dot.ingreso { background: var(--ingreso); }
 .dot.ipc { background: var(--ipc); }
 .dot.cer { background: var(--cer); }
+.dot.uva { background: var(--uva); }
 .dot.dolar { background: var(--dolar); }
 
 /* Section tabs */

@@ -1,6 +1,6 @@
 {
   "name": "aostore-ingresos",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Seguimiento de ingresos en pesos y dólares, comparados con el dólar, el IPC y el CER",
   "main": "server.js",
