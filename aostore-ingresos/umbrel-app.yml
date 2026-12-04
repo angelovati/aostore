@@ -2,7 +2,7 @@ manifestVersion: 1
 id: aostore-ingresos
 category: finance
 name: Ingresos
-version: "0.1.0"
+version: "0.2.0"
 tagline: Tus ingresos en pesos y dólares contra el IPC, el CER y el dólar
 icon: https://raw.githubusercontent.com/angelovati/aostore/HEAD/src/ingresos/public/icon.svg
 description: >-
@@ -21,7 +21,7 @@ description: >-
 
 
   Configuración: no necesita configuración.
-releaseNotes: ""
+releaseNotes: "Período a elección (desde y hasta) en el panel. Se quita la comparación con el dólar mayorista."
 developer: angelovati
 website: https://github.com/angelovati/aostore
 dependencies: []

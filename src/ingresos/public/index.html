@@ -46,6 +46,11 @@
               <button data-v="24">24 meses</button>
               <button data-v="60">5 años</button>
               <button data-v="0">Todo</button>
+              <button data-v="rango">Elegir…</button>
+            </div>
+            <div class="rango" id="f-rango" hidden>
+              <label>Desde <input type="month" id="f-desde"></label>
+              <label>Hasta <input type="month" id="f-hasta"></label>
             </div>
           </div>
           <div class="filtro">
@@ -108,7 +113,7 @@
         <h2>Cómo se arma</h2>
         <p>Cada ingreso se suma al <b>mes al que corresponde</b> (el sueldo de noviembre cobrado el 1 de diciembre cuenta en noviembre). Los dólares se calculan con la cotización del <b>día del cobro</b>: para pasar pesos a dólares se usa el precio de venta, y para pasar dólares a pesos, el de compra. Si cargaste un tipo de cambio en el ingreso, se usa ese.</p>
         <p><b>Evolución</b>: tus ingresos, el IPC, el CER y el dólar valen 100 en el primer mes con ingresos del período. Si tu línea queda arriba de la del IPC, le ganaste a la inflación. <b>Poder de compra</b>: tus ingresos divididos por cada indicador; arriba de 100, ganaste; abajo, perdiste.</p>
-        <p>IPC: índice nacional del INDEC (datos.gob.ar), completado con la inflación mensual de ArgentinaDatos. CER: BCRA, al último día de cada mes. Dólar: ArgentinaDatos (oficial, mayorista, MEP y blue). Los meses sin IPC publicado todavía quedan sin ajustar y se marcan.</p>
+        <p>IPC: índice nacional del INDEC (datos.gob.ar), completado con la inflación mensual de ArgentinaDatos. CER: BCRA, al último día de cada mes. Dólar: ArgentinaDatos (oficial, MEP y blue). Los meses sin IPC publicado todavía quedan sin ajustar y se marcan.</p>
         <div class="fuentes" id="fuentes"></div>
       </section>
     </div>

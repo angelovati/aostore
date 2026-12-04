@@ -6,7 +6,7 @@ App de umbrelOS para registrar tus ingresos y compararlos con la inflación, el 
   **monedas** (peso y dólar de base; otras con tipo de cambio manual en cada ingreso).
 - Cada ingreso tiene fecha de cobro y **mes al que corresponde** (el sueldo de noviembre cobrado
   el 1/12 cuenta en noviembre).
-- **Panel**: eligiendo las categorías, el período y el tipo de dólar, muestra el ingreso de cada
+- **Panel**: eligiendo las categorías, el período (12 o 24 meses, 5 años, todo o un rango desde–hasta a elección) y el tipo de dólar, muestra el ingreso de cada
   mes en pesos, en dólares (al dólar del día del cobro) y a precios de hoy (ajustado por IPC), y
   lo compara en base 100 con el IPC, el CER y el dólar. La vista "Poder de compra" divide tus
   ingresos por cada indicador: arriba de 100, le ganaste.
@@ -19,7 +19,7 @@ hora y se sigue usando la copia anterior):
 
 | Dato | Fuente |
 |---|---|
-| Dólar oficial, mayorista, MEP y blue (compra y venta diaria) | `api.argentinadatos.com/v1/cotizaciones/dolares/<casa>` |
+| Dólar oficial, MEP y blue (compra y venta diaria) | `api.argentinadatos.com/v1/cotizaciones/dolares/<casa>` |
 | IPC nacional, nivel general (base dic. 2016) | `apis.datos.gob.ar/series` id `148.3_INIVELNAL_DICI_M_26` |
 | Inflación mensual (para completar el IPC antes de 2017 y los meses que falten) | `api.argentinadatos.com/v1/finanzas/indices/inflacion` |
 | CER diario | BCRA `api.bcra.gob.ar/estadisticas/v4.0/monetarias/30` |
